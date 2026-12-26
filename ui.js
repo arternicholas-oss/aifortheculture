@@ -18,3 +18,5 @@ tracks.forEach((track,i)=>{
 const choices=document.querySelectorAll('.vote button');
 choices.forEach(b=>b.onclick=()=>{choices.forEach(a=>a.setAttribute('aria-pressed',String(a===b)));let box=document.querySelector('.result');box.hidden=false;box.querySelector('h3').textContent=b.dataset.take==='A'?'A keeps it personal.':b.dataset.take==='B'?'B makes the hook bigger.':'Listen once more at 0:03.';box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'})});
 document.querySelectorAll('form').forEach(f=>{f.addEventListener('submit',e=>{if(!f.email.value.trim()){e.preventDefault();return}f.querySelector('button').textContent='Joining…'});window.addEventListener('pageshow',()=>f.querySelector('button').textContent='Join free')});
+
+if(location.hash==='#film'&&!document.querySelector('#film'))location.replace('/start#film');

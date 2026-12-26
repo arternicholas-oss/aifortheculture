@@ -1,0 +1,1 @@
+let prop=document.querySelector('#prop'),make=document.querySelector('#make');make.onclick=()=>{let s=prop.value.trim();document.querySelector('#answer').textContent=s?'The missing person report lists one item: “'+s+'.” Someone has just slipped it under your door.':'Type an object first. Try a silver key.'};prop.onkeydown=e=>{if(e.key==='Enter')make.click()}
