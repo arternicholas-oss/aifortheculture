@@ -11,7 +11,7 @@ function init(){
  $('check').textContent='';$('review').hidden=true;$('status').textContent='Export a copy before leaving. Edits stay in this tab.';answer='';video=null;
  if(n==3||n==8){
  $('result').innerHTML='<div class="cut"><canvas id="vid" width="288" height="512"></canvas><div><div id="times"></div><div class="row"><button id="play">Play cut</button><button id="end">Last frame</button><button id="render">Export clip</button></div><p id="clock" class="small"></p></div></div>';
- video=document.createElement('video');video.muted=true;video.playsInline=true;video.src='call.mp4';video.onseeked=paint;video.onloadeddata=()=>{video.currentTime=range()[0];paint()};
+ video=document.createElement('video');video.muted=true;video.playsInline=true;video.src='dryer.mp4';video.onseeked=paint;video.onloadeddata=()=>{video.currentTime=range()[0];paint()};
  $('play').onclick=()=>play(false);$('render').onclick=()=>play(true);$('end').onclick=()=>{stop();video.currentTime=Math.max(range()[0],range()[1]-1/24)};
  }
  update()
